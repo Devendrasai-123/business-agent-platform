@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -305,4 +306,8 @@ export default function AgentStatusPanel() {
             </div>
         </div>
     );
+=======
+export default function AgentStatusPanel() {
+    return <section>Agent status panel</section>;
+>>>>>>> 1f518ee0ef618d16df1c62f64d8ea4283a0b2fa1
 }

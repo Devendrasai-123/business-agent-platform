@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -175,4 +176,8 @@ export default function Dashboard() {
             </section>
         </div>
     );
+=======
+export default function Dashboard() {
+    return <main>Business Workflow OS Dashboard</main>;
+>>>>>>> 1f518ee0ef618d16df1c62f64d8ea4283a0b2fa1
 }

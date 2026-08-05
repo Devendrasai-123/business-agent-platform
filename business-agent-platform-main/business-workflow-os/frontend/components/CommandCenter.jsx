@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 'use client';
 
 const DECISION_BADGES = {
@@ -80,4 +81,8 @@ export default function CommandCenter({ approvals = [], onResolve, resolvingId =
             </div>
         </section>
     );
+=======
+export default function CommandCenter() {
+    return <section>Human approval panel</section>;
+>>>>>>> 1f518ee0ef618d16df1c62f64d8ea4283a0b2fa1
 }

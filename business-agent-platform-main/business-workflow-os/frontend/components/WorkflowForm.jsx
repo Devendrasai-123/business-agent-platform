@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
@@ -145,4 +146,8 @@ export default function WorkflowForm() {
             </form>
         </div>
     );
+=======
+export default function WorkflowForm() {
+    return <form>Trigger workflow form</form>;
+>>>>>>> 1f518ee0ef618d16df1c62f64d8ea4283a0b2fa1
 }

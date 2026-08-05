@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 // Centralized API layer for the Business Workflow OS frontend.
 //
 // All server interaction goes through this file. In mock mode (the default, when
@@ -82,4 +83,11 @@ export async function resolveApproval(approvalId, decision) {
 export async function getWorkflowReport(workflowId) {
     if (USE_MOCKS) return mockGetWorkflowReport(workflowId);
     return request(`/workflows/${encodeURIComponent(workflowId)}/report`);
+=======
+export async function triggerWorkflow(payload) {
+    return {
+        ok: true,
+        payload,
+    };
+>>>>>>> 1f518ee0ef618d16df1c62f64d8ea4283a0b2fa1
 }

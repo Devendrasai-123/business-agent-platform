@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -265,4 +266,8 @@ export default function ReportView() {
             </div>
         </div>
     );
+=======
+export default function ReportView() {
+    return <section>Final report view</section>;
+>>>>>>> 1f518ee0ef618d16df1c62f64d8ea4283a0b2fa1
 }
