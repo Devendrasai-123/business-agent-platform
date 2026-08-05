@@ -1,3 +1,3 @@
 export default function ReportView() {
-  return <section>Final report view</section>;
+    return <section>Final report view</section>;
 }

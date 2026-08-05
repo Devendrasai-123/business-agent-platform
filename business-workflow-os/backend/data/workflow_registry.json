@@ -1,12 +1,12 @@
 {
-  "workflows": [
-    {
-      "name": "refund",
-      "description": "Refund handling workflow"
-    },
-    {
-      "name": "onboarding",
-      "description": "Customer onboarding workflow"
-    }
-  ]
+    "workflows": [
+        {
+            "name": "refund",
+            "description": "Refund handling workflow"
+        },
+        {
+            "name": "onboarding",
+            "description": "Customer onboarding workflow"
+        }
+    ]
 }
