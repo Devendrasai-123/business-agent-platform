@@ -1,0 +1,59 @@
+{
+    "workflows": [
+        {
+            "name": "refund",
+            "description": "Customer refund request workflow",
+            "plan_steps": [
+                "verify_eligibility",
+                "verify_payment",
+                "compute_refund_amount",
+                "process_refund",
+                "notify_customer"
+            ],
+            "decision_points": ["refund_amount_within_auto_approve_limit"],
+            "auto_approval_limit": 500,
+            "execution_tool": "process_refund",
+            "validation_criteria": [
+                "refund_id present",
+                "status is success",
+                "amount is positive"
+            ]
+        },
+        {
+            "name": "vendor_onboarding",
+            "description": "Vendor onboarding workflow",
+            "plan_steps": [
+                "collect_documents",
+                "run_kyc_check",
+                "create_vendor_record",
+                "notify_vendor"
+            ],
+            "decision_points": ["kyc_documents_complete"],
+            "auto_approval_limit": null,
+            "execution_tool": "onboard_vendor",
+            "validation_criteria": [
+                "vendor_id present",
+                "status is success",
+                "kyc_status is passed"
+            ]
+        },
+        {
+            "name": "expense_approval",
+            "description": "Expense approval workflow",
+            "plan_steps": [
+                "verify_receipt",
+                "check_policy",
+                "apply_approval_workflow",
+                "reimburse_expense"
+            ],
+            "decision_points": ["expense_amount_within_auto_approve_limit"],
+            "auto_approval_limit": 250,
+            "execution_tool": "approve_expense",
+            "validation_criteria": [
+                "approval_id present",
+                "status is success",
+                "amount is positive"
+            ]
+        }
+    ]
+}
