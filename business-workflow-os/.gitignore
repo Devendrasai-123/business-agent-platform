@@ -20,3 +20,6 @@ backend/persistence/data.json
 # OS / tools
 .DS_Store
 Thumbs.db
+
+*.json
+credentials.json
