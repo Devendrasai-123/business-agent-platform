@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- Design tokens (premium minimal SaaS, light) ---- */
+:root {
+    /* Canvas + surfaces */
+    --canvas: #f7f7f8;
+    --surface: #ffffff;
+    --surface-alt: #fafafa;
+
+    /* Ink */
+    --ink: #111113;
+    --body: #1a1a1e;
+    --muted: #6b6b72;
+    --faint: #9b9ba3;
+
+    /* Hairline borders */
+    --line: #ececef;
+    --line-strong: #e5e5e8;
+
+    /* Single brand accent — blue */
+    --accent: #3b82f6;
+    --accent-dark: #2563eb;
+    --accent-soft: #eff6ff;
+
+    /* Functional status colors (used sparingly) */
+    --success: #10b981;
+    --success-dark: #047857;
+    --success-soft: #ecfdf5;
+    --warning: #f59e0b;
+    --warning-dark: #b45309;
+    --warning-soft: #fffbeb;
+    --danger: #ef4444;
+    --danger-dark: #b91c1c;
+    --danger-soft: #fef2f2;
+
+    /* Fonts */
+    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, monospace;
+}
+
+html {
+    color-scheme: light;
+}
+
+body {
+    @apply bg-canvas text-body antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+}
+
+::selection {
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+}
+
+/* Thin, quiet scrollbars for code / feeds */
+pre::-webkit-scrollbar,
+.overflow-auto::-webkit-scrollbar {
+    height: 8px;
+    width: 8px;
+}
+pre::-webkit-scrollbar-thumb,
+.overflow-auto::-webkit-scrollbar-thumb {
+    @apply bg-line-strong rounded;
+}
+pre::-webkit-scrollbar-track,
+.overflow-auto::-webkit-scrollbar-track {
+    @apply bg-canvas;
+}
+
+/* Fade-in used for live agent outputs */
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.animate-fade-up {
+    animation: fade-up 0.3s ease-out both;
+}

@@ -13,6 +13,10 @@ coverage/
 # Env
 .env
 
+# Runtime state (regenerated on every run)
+backend/data/db_state.json
+backend/persistence/data.json
+
 # OS / tools
 .DS_Store
 Thumbs.db

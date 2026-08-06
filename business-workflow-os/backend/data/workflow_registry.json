@@ -2,11 +2,98 @@
     "workflows": [
         {
             "name": "refund",
-            "description": "Refund handling workflow"
+            "label": "Customer Refund Request",
+            "description": "Process a customer refund request against an order, checking eligibility and auto-approve limits before issuing money.",
+            "auto_approve_limit": 100.0,
+            "steps": [
+                {
+                    "step_name": "check_refund_eligibility",
+                    "agent_assigned": "decision",
+                    "requires_decision": true,
+                    "decision_type": "approval_limit_check",
+                    "description": "Check whether the requested refund amount is within the auto-approve limit or needs human sign-off."
+                },
+                {
+                    "step_name": "process_refund",
+                    "agent_assigned": "execution",
+                    "requires_decision": false,
+                    "decision_type": null,
+                    "description": "Execute the refund through the refund connector."
+                },
+                {
+                    "step_name": "validate_refund",
+                    "agent_assigned": "validation",
+                    "requires_decision": false,
+                    "decision_type": null,
+                    "description": "Validate the executed refund against business rules and completeness criteria."
+                }
+            ],
+            "validation_criteria": [
+                {"id": "refund_id_present", "required_field": "refund_id", "description": "The executed refund returns a refund_id."},
+                {"id": "refund_status_success", "required_field": "success", "description": "The executed refund reports a success status."},
+                {"id": "amount_matches", "required_field": "amount", "description": "The refunded amount matches the requested amount."}
+            ]
         },
         {
-            "name": "onboarding",
-            "description": "Customer onboarding workflow"
+            "name": "vendor_onboarding",
+            "label": "Vendor Onboarding",
+            "description": "Create a new vendor record in the CRM with the supplied details.",
+            "auto_approve_limit": null,
+            "steps": [
+                {
+                    "step_name": "onboard_vendor",
+                    "agent_assigned": "execution",
+                    "requires_decision": false,
+                    "decision_type": null,
+                    "description": "Create the vendor through the vendor onboarding connector."
+                },
+                {
+                    "step_name": "validate_onboarding",
+                    "agent_assigned": "validation",
+                    "requires_decision": false,
+                    "decision_type": null,
+                    "description": "Validate the created vendor record against business rules and completeness criteria."
+                }
+            ],
+            "validation_criteria": [
+                {"id": "vendor_id_present", "required_field": "vendor_id", "description": "The onboarding returns a vendor_id."},
+                {"id": "vendor_status_success", "required_field": "success", "description": "The onboarding reports a success status."},
+                {"id": "vendor_details_present", "required_field": "vendor_name", "description": "The vendor details were captured."}
+            ]
+        },
+        {
+            "name": "expense_approval",
+            "label": "Expense Approval",
+            "description": "Approve an employee expense, checking it against the auto-approve spending authority.",
+            "auto_approve_limit": 500.0,
+            "steps": [
+                {
+                    "step_name": "check_expense_authority",
+                    "agent_assigned": "decision",
+                    "requires_decision": true,
+                    "decision_type": "approval_limit_check",
+                    "description": "Check whether the expense amount is within the auto-approve spending authority or needs human sign-off."
+                },
+                {
+                    "step_name": "approve_expense",
+                    "agent_assigned": "execution",
+                    "requires_decision": false,
+                    "decision_type": null,
+                    "description": "Execute the expense approval through the expense connector."
+                },
+                {
+                    "step_name": "validate_expense",
+                    "agent_assigned": "validation",
+                    "requires_decision": false,
+                    "decision_type": null,
+                    "description": "Validate the expense approval against business rules and completeness criteria."
+                }
+            ],
+            "validation_criteria": [
+                {"id": "approval_id_present", "required_field": "approval_id", "description": "The expense approval returns an approval_id."},
+                {"id": "expense_status_success", "required_field": "success", "description": "The expense approval reports a success status."},
+                {"id": "amount_matches", "required_field": "amount", "description": "The approved amount matches the requested amount."}
+            ]
         }
     ]
 }
