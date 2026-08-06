@@ -47,19 +47,21 @@ export default function HistoryPage() {
 
     return (
         <div className="mx-auto max-w-4xl">
-            <div className="mb-6">
-                <h1 className="text-2xl font-semibold tracking-tight text-ink">Workflow history</h1>
-                <p className="mt-1 text-sm text-muted">Every run the platform has executed, newest first.</p>
+            <div className="mb-8">
+                <h1 className="page-title">Workflow history</h1>
+                <p className="page-subtitle">Every run the platform has executed, newest first.</p>
             </div>
 
-            <div className="mb-4 flex flex-wrap gap-2">
+            <div className="mb-5 flex flex-wrap gap-2">
                 {FILTERS.map((f) => (
                     <button
                         key={f.key}
                         type="button"
                         onClick={() => setFilter(f.key)}
-                        className={`rounded-full px-3 py-1 text-xs font-medium transition ${
-                            filter === f.key ? 'bg-accent text-white' : 'border border-line bg-surface text-muted hover:text-ink'
+                        className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
+                            filter === f.key
+                                ? 'bg-gradient-to-b from-[#3b82f6] to-[#2563eb] text-white shadow-[0_0_14px_rgba(59,130,246,0.35)]'
+                                : 'border border-line bg-surface text-muted hover:border-line-strong hover:text-ink'
                         }`}
                     >
                         {f.label}
@@ -75,39 +77,39 @@ export default function HistoryPage() {
                     <Loader2 className="h-4 w-4 animate-spin text-accent" /> Loading…
                 </div>
             ) : filtered.length === 0 ? (
-                <div className="rounded-lg border border-dashed border-line-strong py-16 text-center text-sm text-faint">
+                <div className="rounded-xl border border-dashed border-line-strong py-16 text-center text-sm text-faint">
                     No runs match this filter.
                 </div>
             ) : (
-                <div className="overflow-hidden rounded-lg border border-line bg-surface">
+                <div className="card overflow-hidden">
                     <table className="w-full text-sm">
                         <thead>
                             <tr className="border-b border-line text-left text-xs uppercase tracking-wider text-faint">
-                                <th className="px-4 py-3 font-medium">Workflow</th>
-                                <th className="hidden px-4 py-3 font-medium sm:table-cell">Workflow ID</th>
-                                <th className="px-4 py-3 font-medium">Status</th>
-                                <th className="px-4 py-3 font-medium">Started</th>
-                                <th className="px-4 py-3" />
+                                <th className="px-5 py-3.5 font-medium">Workflow</th>
+                                <th className="hidden px-4 py-3.5 font-medium sm:table-cell">Workflow ID</th>
+                                <th className="px-4 py-3.5 font-medium">Status</th>
+                                <th className="px-4 py-3.5 font-medium">Started</th>
+                                <th className="px-4 py-3.5" />
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-line">
                             {filtered.map((run) => {
                                 const def = getWorkflowDef(run.workflow_type);
                                 return (
-                                    <tr key={run.id} className="group transition hover:bg-canvas/60">
-                                        <td className="px-4 py-3">
+                                    <tr key={run.id} className="group transition hover:bg-surface-alt/50">
+                                        <td className="px-5 py-4">
                                             <Link href={linkFor(run)} className="font-medium text-ink group-hover:text-accent-dark">
                                                 {def?.label || run.workflow_type || 'Workflow'}
                                             </Link>
                                         </td>
-                                        <td className="hidden px-4 py-3 font-mono text-xs text-faint sm:table-cell">{run.id}</td>
-                                        <td className="px-4 py-3">
+                                        <td className="hidden px-4 py-4 font-mono text-xs text-faint sm:table-cell">{run.id}</td>
+                                        <td className="px-4 py-4">
                                             <StatusBadge status={run.status} label={statusLabel(run.status)} />
                                         </td>
-                                        <td className="px-4 py-3 text-muted" title={formatDateTime(run.created_at)}>
+                                        <td className="px-4 py-4 text-muted" title={formatDateTime(run.created_at)}>
                                             {timeAgo(run.created_at)}
                                         </td>
-                                        <td className="px-4 py-3 text-right">
+                                        <td className="px-4 py-4 text-right">
                                             <Link
                                                 href={linkFor(run)}
                                                 className="inline-flex items-center gap-1 text-xs font-medium text-faint transition group-hover:text-accent-dark"

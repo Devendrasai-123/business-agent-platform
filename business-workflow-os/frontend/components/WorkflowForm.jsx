@@ -10,7 +10,7 @@ import { formatMoney } from '../lib/format';
 const TYPE_ICONS = { refund: CreditCard, vendor_onboarding: UserPlus, expense_approval: Wallet };
 
 const inputClass =
-    'w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-sm text-body placeholder-faint outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20';
+    'w-full rounded-lg border border-line bg-surface-alt px-3 py-2.5 text-sm text-body placeholder-faint outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/25 focus:shadow-glow-sm';
 
 export default function WorkflowForm() {
     const router = useRouter();
@@ -60,18 +60,18 @@ export default function WorkflowForm() {
 
     return (
         <div className="mx-auto max-w-2xl">
-            <div className="mb-6">
-                <h1 className="text-2xl font-semibold tracking-tight text-ink">Start a new workflow</h1>
-                <p className="mt-1 text-sm text-muted">
+            <div className="mb-8">
+                <h1 className="page-title">Start a new workflow</h1>
+                <p className="page-subtitle">
                     Choose a workflow type and the six-agent pipeline handles it end to end — intake to reporting.
                 </p>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-8">
                 {/* Workflow type — selectable cards */}
                 <div>
-                    <label className="mb-2 block text-sm font-medium text-ink">Workflow type</label>
-                    <div className="grid gap-2 sm:grid-cols-3">
+                    <label className="mb-2.5 block text-sm font-medium text-ink">Workflow type</label>
+                    <div className="grid gap-3 sm:grid-cols-3">
                         {defs.map((def) => {
                             const Icon = TYPE_ICONS[def.type] || Play;
                             const active = selectedType === def.type;
@@ -83,14 +83,21 @@ export default function WorkflowForm() {
                                         setSelectedType(def.type);
                                         setFields({});
                                     }}
-                                    className={`flex flex-col items-start gap-2 rounded-lg border p-3.5 text-left transition ${
+                                    className={`flex flex-col items-start gap-3 rounded-xl border p-4 text-left transition-all duration-200 ${
                                         active
-                                            ? 'border-accent bg-accent-soft ring-1 ring-accent/30'
-                                            : 'border-line bg-surface hover:border-line-strong'
+                                            ? 'border-accent/60 bg-accent-soft shadow-selected'
+                                            : 'border-line bg-surface shadow-card hover:-translate-y-0.5 hover:border-line-strong hover:shadow-card-hover'
                                     }`}
                                 >
-                                    <span className={`flex h-8 w-8 items-center justify-center rounded-md ${active ? 'bg-accent text-white' : 'bg-canvas text-muted ring-1 ring-line'}`}>
-                                        <Icon className="h-4 w-4" />
+                                    <span
+                                        className={`flex h-9 w-9 items-center justify-center rounded-lg transition ${
+                                            active
+                                                ? 'shadow-glow-sm'
+                                                : 'bg-surface-alt text-muted ring-1 ring-line'
+                                        }`}
+                                        style={active ? { background: 'linear-gradient(180deg, #3b82f6, #2563eb)' } : undefined}
+                                    >
+                                        <Icon className="h-4 w-4 text-white" />
                                     </span>
                                     <span>
                                         <span className="block text-sm font-medium text-ink">{def.label}</span>
@@ -106,10 +113,10 @@ export default function WorkflowForm() {
 
                 {/* Dynamic fields */}
                 {selectedDef && (
-                    <div className="rounded-lg border border-line bg-surface p-4">
+                    <div className="card p-5">
                         <h2 className="text-sm font-medium text-ink">Request details</h2>
                         <p className="mt-0.5 text-xs text-faint">Fields for {selectedDef.label}</p>
-                        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                        <div className="mt-5 grid gap-4 sm:grid-cols-2">
                             {selectedDef.fields.map((field) => (
                                 <div key={field.key} className={field.key === 'reason' ? 'sm:col-span-2' : ''}>
                                     <label className="mb-1.5 block text-xs font-medium text-muted">
@@ -149,7 +156,7 @@ export default function WorkflowForm() {
                 <button
                     type="submit"
                     disabled={!selectedDef || submitting}
-                    className="flex w-full items-center justify-center gap-2 rounded-md bg-accent px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-50"
+                    className="btn-primary w-full py-3"
                 >
                     {submitting ? (
                         <>

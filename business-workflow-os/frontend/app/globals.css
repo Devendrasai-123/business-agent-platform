@@ -2,38 +2,40 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ---- Design tokens (premium minimal SaaS, light) ---- */
+/* ---- Design tokens (premium dark — Linear/Raycast/Vercel feel) ---- */
 :root {
-    /* Canvas + surfaces */
-    --canvas: #f7f7f8;
-    --surface: #ffffff;
-    --surface-alt: #fafafa;
+    color-scheme: dark;
+
+    /* Canvas + surfaces — true black base, cards one step up, inputs a step above that */
+    --canvas: #09090b;
+    --surface: #111113;
+    --surface-alt: #17181c;
 
     /* Ink */
-    --ink: #111113;
-    --body: #1a1a1e;
-    --muted: #6b6b72;
-    --faint: #9b9ba3;
+    --ink: #fafafa;
+    --body: #e4e4e7;
+    --muted: #a1a1aa;
+    --faint: #71717a;
 
-    /* Hairline borders */
-    --line: #ececef;
-    --line-strong: #e5e5e8;
+    /* Hairline borders — barely visible, enough to separate surfaces */
+    --line: #27272a;
+    --line-strong: #3f3f46;
 
     /* Single brand accent — blue */
     --accent: #3b82f6;
-    --accent-dark: #2563eb;
-    --accent-soft: #eff6ff;
+    --accent-dark: #60a5fa;
+    --accent-soft: rgba(59, 130, 246, 0.14);
 
     /* Functional status colors (used sparingly) */
     --success: #10b981;
-    --success-dark: #047857;
-    --success-soft: #ecfdf5;
+    --success-dark: #34d399;
+    --success-soft: rgba(16, 185, 129, 0.14);
     --warning: #f59e0b;
-    --warning-dark: #b45309;
-    --warning-soft: #fffbeb;
+    --warning-dark: #fbbf24;
+    --warning-soft: rgba(245, 158, 11, 0.14);
     --danger: #ef4444;
-    --danger-dark: #b91c1c;
-    --danger-soft: #fef2f2;
+    --danger-dark: #f87171;
+    --danger-soft: rgba(239, 68, 68, 0.14);
 
     /* Fonts */
     --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -41,7 +43,7 @@
 }
 
 html {
-    color-scheme: light;
+    color-scheme: dark;
 }
 
 body {
@@ -50,8 +52,8 @@ body {
 }
 
 ::selection {
-    background: var(--accent-soft);
-    color: var(--accent-dark);
+    background: rgba(59, 130, 246, 0.3);
+    color: #fff;
 }
 
 /* Thin, quiet scrollbars for code / feeds */
@@ -82,4 +84,49 @@ pre::-webkit-scrollbar-track,
 }
 .animate-fade-up {
     animation: fade-up 0.3s ease-out both;
+}
+
+@layer components {
+    /* Page titles: bigger + tighter than default — the premium tell */
+    .page-title {
+        @apply text-3xl font-semibold tracking-[-0.02em] text-ink sm:text-4xl;
+    }
+    .page-subtitle {
+        @apply mt-2 text-sm text-muted;
+    }
+
+    /* Elevated card: dark surface + soft drop shadow so it floats, not pasted */
+    .card {
+        @apply rounded-xl border border-line bg-surface;
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    }
+
+    /* Primary action: subtle blue gradient + soft glow on hover */
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white transition-all duration-200;
+        background-image: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+        box-shadow: 0 1px 0 rgba(255, 255, 255, 0.15) inset, 0 0 0 1px rgba(59, 130, 246, 0.3), 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+    .btn-primary:hover {
+        filter: brightness(1.12);
+        box-shadow: 0 1px 0 rgba(255, 255, 255, 0.15) inset, 0 0 0 1px rgba(96, 165, 250, 0.5), 0 0 24px rgba(59, 130, 246, 0.4),
+            0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+    .btn-primary:disabled {
+        @apply pointer-events-none opacity-50;
+    }
+
+    /* Secondary action: hairline border on a dark surface */
+    .btn-ghost {
+        @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-surface px-4 py-2 text-sm font-medium text-muted transition-colors duration-200 hover:border-line-strong hover:bg-surface-alt hover:text-ink;
+    }
+
+    /* Small icon tile: rounded-square container so icons never float bare */
+    .icon-tile {
+        @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-surface-alt text-muted;
+    }
+    .icon-tile-accent {
+        @apply bg-accent-soft text-accent-dark;
+        border-color: rgba(59, 130, 246, 0.3);
+    }
 }

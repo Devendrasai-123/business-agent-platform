@@ -23,9 +23,9 @@ export default function AppShell({ children }) {
     return (
         <div className="flex min-h-screen">
             {/* Sidebar */}
-            <aside className="sticky top-0 hidden h-screen w-56 shrink-0 flex-col border-r border-line bg-surface md:flex">
-                <Link href="/" className="flex items-center gap-2.5 px-5 py-4">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent">
+            <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-line bg-[#0d0d10] md:flex">
+                <Link href="/" className="flex items-center gap-3 px-5 py-5">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-lg shadow-glow-sm" style={{ background: 'linear-gradient(180deg, #3b82f6, #2563eb)' }}>
                         <Workflow className="h-5 w-5 text-white" />
                     </span>
                     <span className="text-sm font-semibold tracking-tight text-ink">
@@ -33,27 +33,32 @@ export default function AppShell({ children }) {
                     </span>
                 </Link>
 
-                <nav className="mt-2 flex-1 space-y-0.5 px-3">
+                <nav className="mt-1 flex-1 space-y-1 px-3">
                     {NAV.map((item) => {
                         const active = isActive(item.href);
                         return (
                             <Link
                                 key={item.href}
                                 href={item.href}
-                                className={`flex items-center gap-2.5 rounded-md px-3 py-2 text-sm transition-colors ${
-                                    active ? 'bg-accent-soft font-medium text-accent-dark' : 'text-muted hover:bg-canvas hover:text-ink'
+                                className={`relative flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors ${
+                                    active ? 'bg-accent-soft text-ink' : 'text-muted hover:bg-surface hover:text-ink'
                                 }`}
                             >
-                                <item.icon className={`h-4 w-4 ${active ? 'text-accent' : 'text-faint'}`} />
-                                {item.label}
+                                {active && (
+                                    <span className="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full shadow-glow-sm" style={{ background: 'linear-gradient(180deg, #3b82f6, #60a5fa)' }} />
+                                )}
+                                <span className={`icon-tile ${active ? 'icon-tile-accent' : ''}`}>
+                                    <item.icon className="h-4 w-4" />
+                                </span>
+                                <span className={`text-sm ${active ? 'font-medium' : ''}`}>{item.label}</span>
                             </Link>
                         );
                     })}
                 </nav>
 
                 <div className="border-t border-line p-3">
-                    <div className="flex items-center gap-2.5 rounded-md px-3 py-2">
-                        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-accent-soft text-xs font-semibold text-accent-dark">
+                    <div className="flex items-center gap-3 rounded-lg px-3 py-2.5">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent-soft text-xs font-semibold text-accent-dark">
                             BP
                         </span>
                         <span className="min-w-0">
@@ -67,18 +72,18 @@ export default function AppShell({ children }) {
             {/* Main column */}
             <div className="flex min-w-0 flex-1 flex-col">
                 {/* Top bar */}
-                <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-4 border-b border-line bg-surface/90 px-6 backdrop-blur">
+                <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-4 border-b border-line bg-[#0d0d10]/85 px-6 backdrop-blur md:px-10">
                     <span className="font-mono text-xs text-faint md:hidden">Business Workflow OS</span>
                     <span className="hidden md:block" />
                     <div className="flex items-center gap-4">
                         <TokenUsage />
                         <button
                             type="button"
-                            className="relative flex h-8 w-8 items-center justify-center rounded-md text-muted ring-1 ring-line transition hover:bg-canvas hover:text-ink"
+                            className="icon-tile relative transition hover:border-line-strong hover:text-ink"
                             aria-label="Notifications"
                         >
                             <Bell className="h-4 w-4" />
-                            <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-accent" />
+                            <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-accent shadow-glow-sm" />
                         </button>
                         <span className="hidden h-8 w-8 items-center justify-center rounded-full bg-accent-soft text-xs font-semibold text-accent-dark sm:flex">
                             BP
@@ -86,7 +91,7 @@ export default function AppShell({ children }) {
                     </div>
                 </header>
 
-                <main className="flex-1 px-6 py-6 md:px-8">{children}</main>
+                <main className="flex-1 px-6 py-8 md:px-10 md:py-10">{children}</main>
             </div>
         </div>
     );

@@ -28,14 +28,14 @@ export default function ConversationsPage() {
 
     return (
         <div className="mx-auto max-w-5xl">
-            <div className="mb-6">
-                <h1 className="text-2xl font-semibold tracking-tight text-ink">Conversations</h1>
-                <p className="mt-1 text-sm text-muted">Where the Intake agent talks to customers across WhatsApp and Gmail.</p>
+            <div className="mb-8">
+                <h1 className="page-title">Conversations</h1>
+                <p className="page-subtitle">Where the Intake agent talks to customers across WhatsApp and Gmail.</p>
             </div>
 
             <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
                 {/* Conversation list */}
-                <section className="overflow-hidden rounded-lg border border-line bg-surface">
+                <section className="card overflow-hidden">
                     <div className="divide-y divide-line">
                         {CONVERSATIONS.map((conv) => {
                             const active = conv.id === activeId;
@@ -44,15 +44,16 @@ export default function ConversationsPage() {
                                     key={conv.id}
                                     type="button"
                                     onClick={() => setActiveId(conv.id)}
-                                    className={`flex w-full items-start gap-3 px-4 py-3 text-left transition ${
-                                        active ? 'bg-accent-soft' : 'hover:bg-canvas'
+                                    className={`relative flex w-full items-start gap-3 px-4 py-4 text-left transition ${
+                                        active ? 'bg-accent-soft' : 'hover:bg-surface-alt/60'
                                     }`}
                                 >
+                                    {active && <span className="absolute left-0 top-1/2 h-6 w-[3px] -translate-y-1/2 rounded-r-full bg-accent shadow-glow-sm" />}
                                     <IntegrationIcon id={conv.channel} className="mt-0.5 h-4 w-4 shrink-0" />
                                     <span className="min-w-0 flex-1">
                                         <span className="flex items-center justify-between gap-2">
                                             <span className={`text-sm font-medium ${active ? 'text-accent-dark' : 'text-ink'}`}>{conv.name}</span>
-                                            {conv.unread > 0 && <span className="h-2 w-2 shrink-0 rounded-full bg-accent" />}
+                                            {conv.unread > 0 && <span className="h-2 w-2 shrink-0 rounded-full bg-accent shadow-glow-sm" />}
                                         </span>
                                         <span className="mt-0.5 block truncate text-xs text-muted">{conv.lastMessage}</span>
                                         <span className="mt-1 block text-[11px] text-faint">{formatDateTime(conv.updatedAt)}</span>
@@ -64,8 +65,8 @@ export default function ConversationsPage() {
                 </section>
 
                 {/* Thread */}
-                <section className="flex min-h-[28rem] flex-col overflow-hidden rounded-lg border border-line bg-surface">
-                    <header className="flex items-center justify-between gap-2 border-b border-line px-5 py-3">
+                <section className="card flex min-h-[30rem] flex-col overflow-hidden">
+                    <header className="flex items-center justify-between gap-2 border-b border-line px-5 py-4">
                         <div className="flex items-center gap-3">
                             <IntegrationIcon id={conversation.channel} className="h-4 w-4" />
                             <div>
@@ -75,7 +76,7 @@ export default function ConversationsPage() {
                         </div>
                         <Link
                             href="/trigger"
-                            className="flex items-center gap-1.5 rounded-md border border-line px-2.5 py-1.5 text-xs font-medium text-muted transition hover:border-accent hover:text-accent-dark"
+                            className="btn-ghost px-3 py-1.5 text-xs"
                         >
                             New workflow <ArrowRight className="h-3 w-3" />
                         </Link>
@@ -120,7 +121,7 @@ export default function ConversationsPage() {
                         )}
                     </div>
 
-                    <footer className="flex items-center gap-2 border-t border-line px-4 py-3">
+                    <footer className="flex items-center gap-2 border-t border-line px-5 py-4">
                         <input
                             type="text"
                             placeholder="Reply as the Intake agent…"
@@ -130,7 +131,7 @@ export default function ConversationsPage() {
                                     e.target.value = '';
                                 }
                             }}
-                            className="flex-1 rounded-md border border-line bg-canvas px-3 py-2 text-sm text-ink outline-none placeholder:text-faint focus:border-accent"
+                            className="flex-1 rounded-lg border border-line bg-surface-alt px-3 py-2.5 text-sm text-ink outline-none placeholder:text-faint focus:border-accent focus:ring-2 focus:ring-accent/25"
                         />
                         <button
                             type="button"
@@ -139,7 +140,7 @@ export default function ConversationsPage() {
                                 sendReply(input.value);
                                 input.value = '';
                             }}
-                            className="flex h-9 w-9 items-center justify-center rounded-md bg-accent text-white transition hover:bg-accent-dark"
+                            className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-b from-[#3b82f6] to-[#2563eb] text-white shadow-[0_0_14px_rgba(59,130,246,0.35)] transition hover:brightness-110"
                         >
                             <Send className="h-4 w-4" />
                         </button>

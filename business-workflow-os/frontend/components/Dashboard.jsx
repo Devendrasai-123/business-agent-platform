@@ -71,13 +71,10 @@ export default function Dashboard() {
             {/* Page header */}
             <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl font-semibold tracking-tight text-ink">Overview</h1>
-                    <p className="mt-1 text-sm text-muted">What your agents are doing right now.</p>
+                    <h1 className="page-title">Overview</h1>
+                    <p className="page-subtitle">What your agents are doing right now.</p>
                 </div>
-                <Link
-                    href="/trigger"
-                    className="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-accent-dark"
-                >
+                <Link href="/trigger" className="btn-primary">
                     <Zap className="h-4 w-4" /> Start workflow
                 </Link>
             </div>
@@ -96,10 +93,10 @@ export default function Dashboard() {
 
             {/* Active runs + pending approvals */}
             <div className="grid gap-6 lg:grid-cols-5">
-                <section className="rounded-lg border border-line bg-surface lg:col-span-3">
-                    <header className="flex items-center justify-between border-b border-line px-4 py-3">
+                <section className="card lg:col-span-3">
+                    <header className="flex items-center justify-between border-b border-line px-5 py-4">
                         <h2 className="text-sm font-semibold text-ink">Active agent runs</h2>
-                        <Link href="/history" className="text-xs text-accent hover:underline">
+                        <Link href="/history" className="text-xs font-medium text-accent-dark hover:text-accent">
                             View all →
                         </Link>
                     </header>
@@ -109,7 +106,7 @@ export default function Dashboard() {
                             title="No active runs"
                             description="Trigger a workflow to watch the agents work in real time."
                             action={
-                                <Link href="/trigger" className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline">
+                                <Link href="/trigger" className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-accent-dark hover:text-accent">
                                     Start one now <ArrowRight className="h-3.5 w-3.5" />
                                 </Link>
                             }
@@ -120,9 +117,9 @@ export default function Dashboard() {
                                 const waiting = run.status === 'pending_approval';
                                 return (
                                     <li key={run.id}>
-                                        <Link href={`/status/${run.id}`} className="flex items-center gap-3 px-4 py-3 transition hover:bg-canvas">
-                                            <span className="relative flex h-8 w-8 items-center justify-center rounded-md bg-accent-soft text-accent-dark">
-                                                <AgentIcon agentId={run.current_agent || 'intake'} />
+                                        <Link href={`/status/${run.id}`} className="flex items-center gap-4 px-5 py-4 transition hover:bg-surface-alt/60">
+                                            <span className="icon-tile icon-tile-accent relative">
+                                                <AgentIcon agentId={run.current_agent || 'intake'} className="h-4 w-4" />
                                                 <span
                                                     className={`absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full ${LIVE_TONE[run.status] || 'bg-accent'} ${
                                                         !waiting ? 'animate-pulse' : ''
@@ -154,20 +151,20 @@ export default function Dashboard() {
 
             {/* Activity + token usage */}
             <div className="grid gap-6 lg:grid-cols-5">
-                <section className="rounded-lg border border-line bg-surface lg:col-span-3">
-                    <header className="border-b border-line px-4 py-3">
+                <section className="card lg:col-span-3">
+                    <header className="border-b border-line px-5 py-4">
                         <h2 className="text-sm font-semibold text-ink">Recent activity</h2>
                         <p className="mt-0.5 text-[11px] text-faint">Live log of agent actions across all runs</p>
                     </header>
                     <ActivityFeed events={buildActivityFeed(stats.runs)} />
                 </section>
 
-                <section className="rounded-lg border border-line bg-surface lg:col-span-2">
-                    <header className="border-b border-line px-4 py-3">
+                <section className="card lg:col-span-2">
+                    <header className="border-b border-line px-5 py-4">
                         <h2 className="text-sm font-semibold text-ink">Token usage</h2>
                         <p className="mt-0.5 text-[11px] text-faint">Last 7 days · {timeAgo(new Date().toISOString())}</p>
                     </header>
-                    <div className="p-4">
+                    <div className="p-5">
                         <TokenChart runCount={stats.runs.length} />
                     </div>
                 </section>

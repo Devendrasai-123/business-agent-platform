@@ -51,10 +51,10 @@ export default function MemoryPage() {
 
     return (
         <div className="mx-auto max-w-5xl">
-            <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
                 <div>
-                    <h1 className="text-2xl font-semibold tracking-tight text-ink">Memory</h1>
-                    <p className="mt-1 text-sm text-muted">Knowledge the agents keep. Long-term memory distills lessons from every run; short-term is the live session context.</p>
+                    <h1 className="page-title">Memory</h1>
+                    <p className="page-subtitle">Knowledge the agents keep. Long-term memory distills lessons from every run; short-term is the live session context.</p>
                 </div>
                 <div className="relative">
                     <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-faint" />
@@ -63,7 +63,7 @@ export default function MemoryPage() {
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
                         placeholder="Search memory…"
-                        className="w-64 rounded-md border border-line bg-surface py-2 pl-9 pr-3 text-sm text-ink outline-none placeholder:text-faint focus:border-accent"
+                        className="w-64 rounded-lg border border-line bg-surface-alt py-2.5 pl-9 pr-3 text-sm text-ink outline-none placeholder:text-faint focus:border-accent focus:ring-2 focus:ring-accent/25"
                     />
                 </div>
             </div>
@@ -82,15 +82,15 @@ export default function MemoryPage() {
                             <Loader2 className="h-4 w-4 animate-spin text-accent" /> Loading…
                         </div>
                     ) : filtered.length === 0 ? (
-                        <div className="rounded-lg border border-dashed border-line-strong py-16 text-center text-sm text-faint">
+                        <div className="rounded-xl border border-dashed border-line-strong py-16 text-center text-sm text-faint">
                             No memory entries match “{query}”.
                         </div>
                     ) : (
                         <div className="space-y-3">
                             {filtered.map((mem) => (
-                                <article key={mem.id} className="rounded-lg border border-line bg-surface p-4">
+                                <article key={mem.id} className="card p-5 transition-shadow duration-300 hover:shadow-card-hover">
                                     <p className="text-sm leading-relaxed text-body">{mem.summary}</p>
-                                    <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                                    <div className="mt-3 flex flex-wrap items-center gap-2">
                                         <span className="rounded bg-accent-soft px-2 py-0.5 text-[11px] font-medium text-accent-dark">
                                             {TYPE_LEGEND[mem.type] || mem.type}
                                         </span>
@@ -106,10 +106,10 @@ export default function MemoryPage() {
 
                 {/* Short-term session context */}
                 <aside>
-                    <h2 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted">
+                    <h2 className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-faint">
                         <Brain className="h-3.5 w-3.5 text-accent" /> Short-term session
                     </h2>
-                    <div className="rounded-lg border border-line bg-surface">
+                    <div className="card">
                         {recentRuns.length === 0 ? (
                             <p className="px-4 py-8 text-center text-sm text-faint">No runs in this session yet.</p>
                         ) : (
@@ -118,14 +118,14 @@ export default function MemoryPage() {
                                     const fields = run.fields || {};
                                     const fieldEntries = Object.entries(fields).slice(0, 3);
                                     return (
-                                        <Link key={run.id} href={run.status === 'completed' ? `/report/${run.id}` : `/status/${run.id}`} className="block px-4 py-3 transition hover:bg-canvas">
+                                        <Link key={run.id} href={run.status === 'completed' ? `/report/${run.id}` : `/status/${run.id}`} className="block px-4 py-3.5 transition hover:bg-surface-alt/60">
                                             <div className="flex items-center justify-between gap-2">
                                                 <span className="text-sm font-medium text-ink">{workflowLabel(run.workflow_type)}</span>
                                                 <span className="font-mono text-[10px] text-faint">{timeAgo(run.updated_at || run.created_at)}</span>
                                             </div>
                                             <div className="mt-1.5 flex flex-wrap gap-1">
                                                 {fieldEntries.map(([key, value]) => (
-                                                    <span key={key} className="rounded bg-canvas px-1.5 py-0.5 font-mono text-[10px] text-muted">
+                                                    <span key={key} className="rounded bg-surface-alt px-1.5 py-0.5 font-mono text-[10px] text-muted">
                                                         {key}: {String(value)}
                                                     </span>
                                                 ))}

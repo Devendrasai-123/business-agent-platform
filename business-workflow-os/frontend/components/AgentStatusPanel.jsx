@@ -63,7 +63,7 @@ export default function AgentStatusPanel({ workflowId }) {
                 <p className="mt-1 text-sm text-muted">
                     No run exists with id <span className="font-mono text-body">{workflowId}</span>.
                 </p>
-                <Link href="/trigger" className="mt-6 inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent-dark">
+                <Link href="/trigger" className="btn-primary mt-6">
                     Start a new workflow <ArrowRight className="h-4 w-4" />
                 </Link>
             </div>
@@ -82,12 +82,12 @@ export default function AgentStatusPanel({ workflowId }) {
     const stepOutputs = record?.step_outputs || [];
 
     return (
-        <div className="mx-auto max-w-4xl space-y-6">
+        <div className="mx-auto max-w-4xl space-y-8">
             {/* Header */}
             <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                    <h1 className="text-2xl font-semibold tracking-tight text-ink">{workflowLabel(status.workflow_type)}</h1>
-                    <div className="mt-1 flex items-center gap-2 text-xs text-muted">
+                    <h1 className="page-title">{workflowLabel(status.workflow_type)}</h1>
+                    <div className="mt-2 flex items-center gap-2 text-xs text-muted">
                         <span className="font-mono">{status.workflow_id}</span>
                         <span>·</span>
                         <span className="flex items-center gap-1">
@@ -97,7 +97,7 @@ export default function AgentStatusPanel({ workflowId }) {
                 </div>
                 <div className="flex items-center gap-3">
                     <StatusBadge status={status.status} className="px-3 py-1 text-sm" />
-                    <div className="rounded-md border border-line bg-surface px-3 py-1.5 text-right">
+                    <div className="rounded-lg border border-line bg-surface px-3.5 py-2 text-right shadow-card">
                         <div className="font-mono text-sm font-semibold text-ink">{runTokens(stepOutputs.length).toLocaleString()}</div>
                         <div className="text-[10px] uppercase tracking-wide text-faint">tokens this run</div>
                     </div>
@@ -107,24 +107,27 @@ export default function AgentStatusPanel({ workflowId }) {
             {error && (
                 <div className="flex items-center justify-between gap-3 rounded-lg border border-danger/40 bg-danger-soft px-4 py-2.5 text-sm text-danger-dark">
                     <span>{error}</span>
-                    <button type="button" onClick={() => { doneRef.current = false; load(); }} className="flex items-center gap-1 rounded-md border border-line bg-surface px-2 py-1 text-xs font-medium text-muted hover:text-ink">
+                    <button type="button" onClick={() => { doneRef.current = false; load(); }} className="btn-ghost px-2.5 py-1 text-xs">
                         <RefreshCw className="h-3 w-3" /> Retry
                     </button>
                 </div>
             )}
 
             {/* Step tracker */}
-            <section className="rounded-lg border border-line bg-surface p-6">
+            <section className="card p-7">
                 <StepTracker status={status.status} currentAgent={status.current_agent} />
             </section>
 
             {/* Approval banner */}
             {status.status === 'pending_approval' && (
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-warning/40 bg-warning-soft px-4 py-3">
-                    <span className="flex items-center gap-2 text-sm font-medium text-warning-dark">
-                        <ShieldAlert className="h-4 w-4" /> Waiting for approval — the Decision agent escalated this run.
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-warning/40 bg-warning-soft px-5 py-4 shadow-card">
+                    <span className="flex items-center gap-2.5 text-sm font-medium text-warning-dark">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-warning/20">
+                            <ShieldAlert className="h-4 w-4" />
+                        </span>
+                        Waiting for approval — the Decision agent escalated this run.
                     </span>
-                    <Link href="/approvals" className="rounded-md bg-warning px-3 py-1.5 text-xs font-semibold text-white hover:brightness-95">
+                    <Link href="/approvals" className="rounded-lg bg-warning px-4 py-2 text-xs font-semibold text-black shadow-[0_0_18px_rgba(245,158,11,0.35)] hover:brightness-110">
                         Open Command Center →
                     </Link>
                 </div>
@@ -132,15 +135,15 @@ export default function AgentStatusPanel({ workflowId }) {
 
             {/* Terminal states */}
             {status.status === 'completed' && (
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-success/40 bg-success-soft px-4 py-3">
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-success/40 bg-success-soft px-5 py-4 shadow-card">
                     <span className="text-sm font-medium text-success-dark">All six agents finished. The Reporting agent compiled the full audit trail.</span>
-                    <Link href={`/report/${status.workflow_id}`} className="inline-flex items-center gap-2 rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-white hover:bg-accent-dark">
+                    <Link href={`/report/${status.workflow_id}`} className="btn-primary">
                         <FileText className="h-4 w-4" /> View report
                     </Link>
                 </div>
             )}
             {status.status === 'failed' && (
-                <div className="rounded-lg border border-danger/40 bg-danger-soft px-4 py-3">
+                <div className="rounded-xl border border-danger/40 bg-danger-soft px-5 py-4 shadow-card">
                     <div className="flex items-center gap-2 text-sm font-semibold text-danger-dark">
                         <TriangleAlert className="h-4 w-4" /> Workflow failed
                     </div>
@@ -150,20 +153,20 @@ export default function AgentStatusPanel({ workflowId }) {
 
             {/* Live feed + approvals */}
             <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
-                <section className="rounded-lg border border-line bg-surface">
-                    <header className="flex items-center justify-between border-b border-line px-4 py-3">
+                <section className="card">
+                    <header className="flex items-center justify-between border-b border-line px-5 py-4">
                         <div>
                             <h2 className="text-sm font-semibold text-ink">Live agent feed</h2>
                             <p className="mt-0.5 text-[11px] text-faint">Raw outputs as each agent completes</p>
                         </div>
                         {live && (
                             <span className="flex items-center gap-1.5 text-[11px] text-accent-dark">
-                                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" /> live
+                                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent shadow-glow-sm" /> live
                             </span>
                         )}
                     </header>
                     {stepOutputs.length === 0 ? (
-                        <p className="px-4 py-10 text-center text-sm text-muted">
+                        <p className="px-4 py-12 text-center text-sm text-muted">
                             Waiting for the first agent to produce output…
                         </p>
                     ) : (
@@ -171,10 +174,10 @@ export default function AgentStatusPanel({ workflowId }) {
                             {stepOutputs.map((step) => {
                                 const agent = getAgentStep(step.agent);
                                 return (
-                                    <li key={`${step.agent}-${step.ts}`} className="animate-fade-up px-4 py-3">
+                                    <li key={`${step.agent}-${step.ts}`} className="animate-fade-up px-5 py-4">
                                         <div className="flex items-center justify-between gap-2">
                                             <span className="flex items-center gap-2 text-xs font-medium text-ink">
-                                                <span className="flex h-6 w-6 items-center justify-center rounded bg-accent-soft text-accent-dark">
+                                                <span className="icon-tile icon-tile-accent h-6 w-6 rounded-md">
                                                     <AgentIcon agentId={step.agent} className="h-3.5 w-3.5" />
                                                 </span>
                                                 {agent?.label || step.agent}
@@ -184,7 +187,7 @@ export default function AgentStatusPanel({ workflowId }) {
                                             </span>
                                             <span className="font-mono text-[11px] text-faint">{timeAgo(step.ts)}</span>
                                         </div>
-                                        <div className="mt-2">
+                                        <div className="mt-2.5">
                                             <JsonBlock value={step.output} />
                                         </div>
                                     </li>
@@ -196,9 +199,9 @@ export default function AgentStatusPanel({ workflowId }) {
 
                 <aside className="space-y-4">
                     {status.status === 'pending_approval' && <CommandCenter highlightId={status.workflow_id} onResolved={() => setRefreshKey((k) => k + 1)} />}
-                    <section className="rounded-lg border border-line bg-surface p-4">
-                        <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">Run details</h3>
-                        <dl className="mt-2 space-y-1.5 text-sm">
+                    <section className="card p-5">
+                        <h3 className="text-xs font-semibold uppercase tracking-wider text-faint">Run details</h3>
+                        <dl className="mt-3 space-y-2 text-sm">
                             <div className="flex justify-between gap-2">
                                 <dt className="text-muted">Workflow</dt>
                                 <dd className="text-body">{status.workflow_type || '—'}</dd>
@@ -218,7 +221,7 @@ export default function AgentStatusPanel({ workflowId }) {
                         </dl>
                     </section>
                     {status.status === 'completed' && (
-                        <Link href={`/report/${status.workflow_id}`} className="flex w-full items-center justify-center gap-2 rounded-md bg-accent px-3 py-2 text-sm font-medium text-white hover:bg-accent-dark">
+                        <Link href={`/report/${status.workflow_id}`} className="btn-primary flex w-full py-2.5">
                             <FileText className="h-4 w-4" /> View report
                         </Link>
                     )}

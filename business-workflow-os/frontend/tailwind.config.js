@@ -31,7 +31,12 @@ module.exports = {
                 mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
             },
             boxShadow: {
-                card: '0 1px 2px rgba(16, 16, 20, 0.04)',
+                card: '0 4px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.03)',
+                'card-hover': '0 8px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.04)',
+                // Selected state: soft blue halo around the border, not a flat line
+                selected: '0 0 0 1px rgba(59, 130, 246, 0.5), 0 0 28px rgba(59, 130, 246, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.04)',
+                glow: '0 0 24px rgba(59, 130, 246, 0.4), 0 0 0 1px rgba(96, 165, 250, 0.45)',
+                'glow-sm': '0 0 14px rgba(59, 130, 246, 0.35)',
             },
         },
     },

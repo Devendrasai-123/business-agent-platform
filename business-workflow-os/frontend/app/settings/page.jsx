@@ -11,7 +11,7 @@ function Field({ label, value }) {
             <input
                 type="text"
                 defaultValue={value}
-                className="mt-1 w-full rounded-md border border-line bg-canvas px-3 py-2 text-sm text-ink outline-none focus:border-accent"
+                className="mt-1.5 w-full rounded-lg border border-line bg-surface-alt px-3 py-2.5 text-sm text-ink outline-none focus:border-accent focus:ring-2 focus:ring-accent/25"
             />
         </label>
     );
@@ -36,20 +36,20 @@ export default function SettingsPage() {
     ];
 
     return (
-        <div className="mx-auto max-w-2xl space-y-6">
+        <div className="mx-auto max-w-2xl space-y-8">
             <div>
-                <h1 className="text-2xl font-semibold tracking-tight text-ink">Settings</h1>
-                <p className="mt-1 text-sm text-muted">Your workspace, notification, and budget preferences.</p>
+                <h1 className="page-title">Settings</h1>
+                <p className="page-subtitle">Your workspace, notification, and budget preferences.</p>
             </div>
 
             {saved && <div className="rounded-lg border border-success/40 bg-success-soft px-4 py-2.5 text-sm text-success-dark">Settings saved.</div>}
 
             {/* Account */}
-            <section className="rounded-lg border border-line bg-surface p-5">
-                <h2 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted">
+            <section className="card p-6">
+                <h2 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-faint">
                     <User className="h-3.5 w-3.5 text-accent" /> Account
                 </h2>
-                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                <div className="mt-5 grid gap-4 sm:grid-cols-2">
                     <Field label="Owner name" value="Jordan Lee" />
                     <Field label="Company" value="Nimbus Goods Inc." />
                     <Field label="Email" value="jordan@nimbusgoods.com" />
@@ -58,14 +58,14 @@ export default function SettingsPage() {
             </section>
 
             {/* Token budget */}
-            <section className="rounded-lg border border-line bg-surface p-5">
-                <h2 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted">
+            <section className="card p-6">
+                <h2 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-faint">
                     <SlidersHorizontal className="h-3.5 w-3.5 text-accent" /> Token budget
                 </h2>
-                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                <div className="mt-5 grid gap-4 sm:grid-cols-2">
                     <label className="block">
                         <span className="text-xs font-medium text-muted">Daily limit</span>
-                        <div className="mt-1 rounded-md border border-line bg-canvas px-3 py-2 font-mono text-sm text-ink">
+                        <div className="mt-1.5 rounded-lg border border-line bg-surface-alt px-3 py-2.5 font-mono text-sm text-ink">
                             {TOKEN_LIMIT_DAILY.toLocaleString()}
                         </div>
                     </label>
@@ -74,7 +74,7 @@ export default function SettingsPage() {
                         <select
                             value={tokenAlert}
                             onChange={(e) => setTokenAlert(e.target.value)}
-                            className="mt-1 w-full rounded-md border border-line bg-canvas px-3 py-2 text-sm text-ink outline-none focus:border-accent"
+                            className="mt-1.5 w-full rounded-lg border border-line bg-surface-alt px-3 py-2.5 text-sm text-ink outline-none focus:border-accent focus:ring-2 focus:ring-accent/25"
                         >
                             <option value="60">60% of daily limit</option>
                             <option value="80">80% of daily limit</option>
@@ -85,11 +85,11 @@ export default function SettingsPage() {
             </section>
 
             {/* Notifications */}
-            <section className="rounded-lg border border-line bg-surface p-5">
-                <h2 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted">
+            <section className="card p-6">
+                <h2 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-faint">
                     <Bell className="h-3.5 w-3.5 text-accent" /> Notifications
                 </h2>
-                <div className="mt-4 space-y-3">
+                <div className="mt-5 space-y-4">
                     {toggles.map((t) => (
                         <label key={t.key} className="flex items-center justify-between gap-4">
                             <span>
@@ -113,16 +113,16 @@ export default function SettingsPage() {
             </section>
 
             {/* Credentials */}
-            <section className="rounded-lg border border-line bg-surface p-5">
-                <h2 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted">
+            <section className="card p-6">
+                <h2 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-faint">
                     <KeyRound className="h-3.5 w-3.5 text-accent" /> Integrations
                 </h2>
-                <p className="mt-2 flex items-center gap-2 text-sm text-muted">
+                <p className="mt-3 flex items-center gap-2 text-sm text-muted">
                     <ShieldCheck className="h-4 w-4 text-success" /> Gmail needs re-authentication. Other tools are healthy.
                 </p>
                 <button
                     type="button"
-                    className="mt-3 rounded-md border border-line px-3 py-1.5 text-xs font-medium text-muted transition hover:border-accent hover:text-accent-dark"
+                    className="btn-ghost mt-4"
                 >
                     Manage OAuth connections
                 </button>
@@ -132,7 +132,7 @@ export default function SettingsPage() {
                 <button
                     type="button"
                     onClick={save}
-                    className="rounded-md bg-accent px-5 py-2 text-sm font-medium text-white transition hover:bg-accent-dark"
+                    className="btn-primary px-6"
                 >
                     Save changes
                 </button>

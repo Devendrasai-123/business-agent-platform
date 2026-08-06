@@ -100,7 +100,7 @@ export default function ApprovalsPage() {
                             type="button"
                             onClick={() => resolve(approval.id, 'approved')}
                             disabled={isBusy}
-                            className="flex flex-1 items-center justify-center gap-1.5 rounded-md bg-accent px-3 py-2 text-xs font-medium text-white transition hover:bg-accent-dark disabled:opacity-50"
+                            className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-gradient-to-b from-[#3b82f6] to-[#2563eb] px-3 py-2 text-xs font-medium text-white shadow-[0_0_14px_rgba(59,130,246,0.35)] transition hover:brightness-110 disabled:opacity-50"
                         >
                             {isBusy && busy[approval.id] === 'approved' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Check className="h-3.5 w-3.5" />}
                             Approve
@@ -109,7 +109,7 @@ export default function ApprovalsPage() {
                             type="button"
                             onClick={() => resolve(approval.id, 'rejected')}
                             disabled={isBusy}
-                            className="flex flex-1 items-center justify-center gap-1.5 rounded-md border border-line px-3 py-2 text-xs font-medium text-muted transition hover:bg-canvas hover:text-ink disabled:opacity-50"
+                            className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-2 text-xs font-medium text-muted transition hover:border-line-strong hover:bg-surface-alt hover:text-ink disabled:opacity-50"
                         >
                             {isBusy && busy[approval.id] === 'rejected' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <X className="h-3.5 w-3.5" />}
                             Reject
@@ -123,8 +123,8 @@ export default function ApprovalsPage() {
     return (
         <div className="mx-auto max-w-3xl space-y-8">
             <div>
-                <h1 className="text-2xl font-semibold tracking-tight text-ink">Command Center</h1>
-                <p className="mt-1 text-sm text-muted">
+                <h1 className="page-title">Command Center</h1>
+                <p className="page-subtitle">
                     Human checkpoints. When the Decision agent escalates — refunds over policy, new vendors, expense caps — the run pauses here until you decide.
                 </p>
             </div>
@@ -134,13 +134,15 @@ export default function ApprovalsPage() {
             )}
 
             {/* Pending */}
-            <section className="overflow-hidden rounded-lg border border-warning/30 bg-surface">
-                <header className="flex items-center justify-between border-b border-line bg-warning-soft/60 px-5 py-3">
-                    <div className="flex items-center gap-2">
-                        <ShieldAlert className="h-4 w-4 text-warning-dark" />
+            <section className="overflow-hidden rounded-xl border border-warning/30 bg-surface shadow-card">
+                <header className="flex items-center justify-between border-b border-line bg-warning-soft/60 px-5 py-4">
+                    <div className="flex items-center gap-2.5">
+                        <span className="icon-tile icon-tile-accent">
+                            <ShieldAlert className="h-4 w-4" />
+                        </span>
                         <h2 className="text-sm font-semibold text-ink">Pending approval</h2>
                     </div>
-                    <span className="rounded-full bg-warning px-2 py-0.5 text-[11px] font-semibold text-white">{pending.length}</span>
+                    <span className="rounded-full bg-warning px-2 py-0.5 text-[11px] font-semibold text-black">{pending.length}</span>
                 </header>
                 <div className="divide-y divide-line">
                     {loading && pending.length === 0 ? (
@@ -160,8 +162,8 @@ export default function ApprovalsPage() {
             </section>
 
             {/* Resolved */}
-            <section className="overflow-hidden rounded-lg border border-line bg-surface">
-                <header className="flex items-center justify-between border-b border-line px-5 py-3">
+            <section className="overflow-hidden rounded-xl border border-line bg-surface shadow-card">
+                <header className="flex items-center justify-between border-b border-line px-5 py-4">
                     <h2 className="text-sm font-semibold text-ink">Resolved</h2>
                     <span className="text-[11px] text-faint">{resolved.length} total</span>
                 </header>

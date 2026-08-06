@@ -59,17 +59,19 @@ export default function CommandCenter({ highlightId, onResolved, compact = false
     const hidden = highlightId ? approvals.length - items.length : 0;
 
     return (
-        <section className="overflow-hidden rounded-lg border border-warning/30 bg-surface">
-            <header className="flex items-center justify-between border-b border-line bg-warning-soft/60 px-4 py-3">
-                <div className="flex items-center gap-2">
-                    <ShieldAlert className="h-4 w-4 text-warning-dark" />
+        <section className="overflow-hidden rounded-xl border border-warning/30 bg-surface shadow-card">
+            <header className="flex items-center justify-between border-b border-line bg-warning-soft/60 px-5 py-3.5">
+                <div className="flex items-center gap-2.5">
+                    <span className="icon-tile icon-tile-accent">
+                        <ShieldAlert className="h-4 w-4" />
+                    </span>
                     <div>
                         <h2 className="text-sm font-semibold text-ink">Pending approvals</h2>
                         {!compact && <p className="text-[11px] text-muted">A human decision is required</p>}
                     </div>
                 </div>
                 {items.length > 0 && (
-                    <span className="rounded-full bg-warning px-2 py-0.5 text-[11px] font-semibold text-white">{items.length}</span>
+                    <span className="rounded-full bg-warning px-2 py-0.5 text-[11px] font-semibold text-black">{items.length}</span>
                 )}
             </header>
 
@@ -88,7 +90,7 @@ export default function CommandCenter({ highlightId, onResolved, compact = false
                     items.map((approval) => {
                         const isBusy = !!busy[approval.id];
                         return (
-                            <article key={approval.id} className="px-4 py-3">
+                            <article key={approval.id} className="px-5 py-4">
                                 <div className="flex items-center justify-between gap-2">
                                     <span className="text-sm font-medium text-ink">{workflowLabel(approval.workflow_type)}</span>
                                     {approval.amount != null && (
@@ -106,7 +108,7 @@ export default function CommandCenter({ highlightId, onResolved, compact = false
                                         type="button"
                                         onClick={() => resolve(approval.id, 'approved')}
                                         disabled={isBusy}
-                                        className="flex flex-1 items-center justify-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-xs font-medium text-white transition hover:bg-accent-dark disabled:opacity-50"
+                                        className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-gradient-to-b from-[#3b82f6] to-[#2563eb] px-3 py-1.5 text-xs font-medium text-white shadow-[0_0_14px_rgba(59,130,246,0.35)] transition hover:brightness-110 disabled:opacity-50"
                                     >
                                         {isBusy && busy[approval.id] === 'approved' ? (
                                             <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -119,7 +121,7 @@ export default function CommandCenter({ highlightId, onResolved, compact = false
                                         type="button"
                                         onClick={() => resolve(approval.id, 'rejected')}
                                         disabled={isBusy}
-                                        className="flex flex-1 items-center justify-center gap-1.5 rounded-md border border-line px-3 py-1.5 text-xs font-medium text-muted transition hover:bg-canvas hover:text-ink disabled:opacity-50"
+                                        className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-1.5 text-xs font-medium text-muted transition hover:border-line-strong hover:bg-surface-alt hover:text-ink disabled:opacity-50"
                                     >
                                         {isBusy && busy[approval.id] === 'rejected' ? (
                                             <Loader2 className="h-3.5 w-3.5 animate-spin" />

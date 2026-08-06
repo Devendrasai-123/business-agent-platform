@@ -42,14 +42,14 @@ export default function StepTracker({ status, currentAgent }) {
                         <div className="flex flex-col items-center gap-1.5">
                             <div className="relative">
                                 {state === 'done' && (
-                                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-white shadow-sm">
+                                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-white shadow-[0_0_18px_rgba(59,130,246,0.4)]">
                                         <Check className="h-4 w-4" />
                                     </span>
                                 )}
                                 {state === 'active' && (
                                     <>
                                         <span className="absolute -inset-1 animate-ping rounded-full bg-accent/25" />
-                                        <span className="relative flex h-9 w-9 items-center justify-center rounded-full border-2 border-accent bg-white text-accent">
+                                        <span className="relative flex h-9 w-9 items-center justify-center rounded-full border-2 border-accent bg-surface text-accent shadow-[0_0_20px_rgba(59,130,246,0.5)]">
                                             <AgentIcon agentId={step.id} className="h-4 w-4" />
                                         </span>
                                     </>
