@@ -6,11 +6,10 @@ import { ArrowRight, CreditCard, Loader2, Play, UserPlus, Wallet } from 'lucide-
 import { api } from '../lib/api';
 import { getWorkflowDef, workflowDefsFromHistory } from '../lib/workflows';
 import { formatMoney } from '../lib/format';
+import { agentPipelineStates } from '../lib/agents';
+import PipelineFlow from './PipelineFlow';
 
 const TYPE_ICONS = { refund: CreditCard, vendor_onboarding: UserPlus, expense_approval: Wallet };
-
-const inputClass =
-    'w-full rounded-lg border border-line bg-surface-alt px-3 py-2.5 text-sm text-body placeholder-faint outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/25 focus:shadow-glow-sm';
 
 export default function WorkflowForm() {
     const router = useRouter();
@@ -129,7 +128,7 @@ export default function WorkflowForm() {
                                         placeholder={field.placeholder}
                                         value={fields[field.key] ?? ''}
                                         onChange={(event) => updateField(field.key, event.target.value)}
-                                        className={inputClass}
+                                        className="input"
                                     />
                                 </div>
                             ))}
@@ -143,7 +142,7 @@ export default function WorkflowForm() {
                                 placeholder="e.g. Customer wants a refund for order 12345 because the item never arrived."
                                 value={requestText}
                                 onChange={(event) => setRequestText(event.target.value)}
-                                className={`${inputClass} resize-none`}
+                                className="input resize-none"
                             />
                         </div>
                     </div>
@@ -172,6 +171,19 @@ export default function WorkflowForm() {
                 <p className="text-center text-xs text-faint">
                     Requests above the auto-approve limit pause for a human decision instead of running automatically.
                 </p>
+
+                {/* Pipeline preview */}
+                <div className="card p-5">
+                    <h2 className="text-xs font-semibold uppercase tracking-wider text-faint">How it runs</h2>
+                    <div className="mt-4">
+                        <PipelineFlow
+                            steps={agentPipelineStates(null, null).map((step) => ({ ...step, state: step.state === 'upcoming' ? 'idle' : step.state }))}
+                        />
+                    </div>
+                    <p className="mt-4 text-[11px] leading-relaxed text-faint">
+                        The six-agent chain runs end to end in the background. You land on the live status page the moment the run starts.
+                    </p>
+                </div>
             </form>
         </div>
     );

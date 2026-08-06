@@ -86,6 +86,22 @@ pre::-webkit-scrollbar-track,
     animation: fade-up 0.3s ease-out both;
 }
 
+/* Expanding halo ring for live status dots (health pill, agent badges) */
+@keyframes ping-slow {
+    0% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+    80%,
+    100% {
+        transform: scale(2.4);
+        opacity: 0;
+    }
+}
+.animate-ping-slow {
+    animation: ping-slow 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
 @layer components {
     /* Page titles: bigger + tighter than default — the premium tell */
     .page-title {
@@ -103,7 +119,7 @@ pre::-webkit-scrollbar-track,
 
     /* Primary action: subtle blue gradient + soft glow on hover */
     .btn-primary {
-        @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white transition-all duration-200;
+        @apply flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white transition-all duration-200 active:scale-[0.98];
         background-image: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
         box-shadow: 0 1px 0 rgba(255, 255, 255, 0.15) inset, 0 0 0 1px rgba(59, 130, 246, 0.3), 0 2px 12px rgba(0, 0, 0, 0.45);
     }
@@ -118,7 +134,20 @@ pre::-webkit-scrollbar-track,
 
     /* Secondary action: hairline border on a dark surface */
     .btn-ghost {
-        @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-surface px-4 py-2 text-sm font-medium text-muted transition-colors duration-200 hover:border-line-strong hover:bg-surface-alt hover:text-ink;
+        @apply flex items-center justify-center gap-2 rounded-lg border border-line bg-surface px-4 py-2 text-sm font-medium text-muted transition-all duration-200 hover:border-line-strong hover:bg-surface-alt hover:text-ink active:scale-[0.98];
+    }
+
+    /* Quiet destructive action: hairline border that flushes red on hover */
+    .btn-danger {
+        @apply flex items-center justify-center gap-2 rounded-lg border border-line bg-surface px-4 py-2 text-sm font-medium text-muted transition-all duration-200 hover:border-danger/50 hover:bg-danger-soft hover:text-danger-dark active:scale-[0.98];
+    }
+
+    /* Shared form input / textarea / select */
+    .input {
+        @apply w-full rounded-lg border border-line bg-surface-alt px-3 py-2.5 text-sm text-body placeholder-faint outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/25 focus:shadow-glow-sm;
+    }
+    .select {
+        @apply w-full cursor-pointer appearance-none rounded-lg border border-line bg-surface-alt px-3 py-2.5 text-sm text-body outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/25;
     }
 
     /* Small icon tile: rounded-square container so icons never float bare */

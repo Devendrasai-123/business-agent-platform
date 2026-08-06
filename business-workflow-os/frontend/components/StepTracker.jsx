@@ -1,41 +1,21 @@
 'use client';
 
 import { Check, Loader2, X } from 'lucide-react';
-import { AGENT_ORDER, AGENT_STEPS } from '../lib/agents';
+import { agentPipelineStates } from '../lib/agents';
 import AgentIcon from './AgentIcon';
-
-function stepState(status, currentAgent, index) {
-    const activeIdx = currentAgent ? AGENT_ORDER.indexOf(currentAgent) : -1;
-    if (status === 'completed') return 'done';
-    if (status === 'failed') {
-        if (activeIdx === -1) return 'upcoming';
-        if (index < activeIdx) return 'done';
-        if (index === activeIdx) return 'failed';
-        return 'upcoming';
-    }
-    if (status === 'pending_approval') {
-        if (activeIdx === -1) return 'upcoming';
-        if (index < activeIdx) return 'done';
-        if (index === activeIdx) return 'awaiting';
-        return 'upcoming';
-    }
-    if (activeIdx === -1) return 'upcoming';
-    if (index < activeIdx) return 'done';
-    if (index === activeIdx) return 'active';
-    return 'upcoming';
-}
 
 // Horizontal step tracker: Intake → Planning → Decision → Execution →
 // Validation → Reporting. The connector lines fill blue as agents complete.
 export default function StepTracker({ status, currentAgent }) {
-    const states = AGENT_STEPS.map((_, i) => stepState(status, currentAgent, i));
+    const steps = agentPipelineStates(status, currentAgent);
+    const states = steps.map((step) => step.state);
 
     return (
         <div className="flex items-center">
-            {AGENT_STEPS.map((step, i) => {
+            {steps.map((step, i) => {
                 const state = states[i];
-                const isLast = i === AGENT_STEPS.length - 1;
-                const segmentFilled = i < AGENT_STEPS.length - 1 && states[i] === 'done';
+                const isLast = i === steps.length - 1;
+                const segmentFilled = i < steps.length - 1 && states[i] === 'done';
                 return (
                     <div key={step.id} className={`flex items-center ${isLast ? '' : 'flex-1'}`}>
                         {/* Node */}

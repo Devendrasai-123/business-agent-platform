@@ -2,8 +2,10 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Bell, History, MessageSquare, MemoryStick, Plug, Settings, ShieldCheck, Workflow, Zap } from 'lucide-react';
+import { History, MessageSquare, MemoryStick, Plug, Settings, ShieldCheck, Workflow, Zap } from 'lucide-react';
 import TokenUsage from './TokenUsage';
+import HealthPill from './HealthPill';
+import Notifications from './Notifications';
 
 const NAV = [
     { href: '/', label: 'Dashboard', icon: Workflow },
@@ -76,15 +78,9 @@ export default function AppShell({ children }) {
                     <span className="font-mono text-xs text-faint md:hidden">Business Workflow OS</span>
                     <span className="hidden md:block" />
                     <div className="flex items-center gap-4">
+                        <HealthPill />
                         <TokenUsage />
-                        <button
-                            type="button"
-                            className="icon-tile relative transition hover:border-line-strong hover:text-ink"
-                            aria-label="Notifications"
-                        >
-                            <Bell className="h-4 w-4" />
-                            <span className="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-accent shadow-glow-sm" />
-                        </button>
+                        <Notifications />
                         <span className="hidden h-8 w-8 items-center justify-center rounded-full bg-accent-soft text-xs font-semibold text-accent-dark sm:flex">
                             BP
                         </span>

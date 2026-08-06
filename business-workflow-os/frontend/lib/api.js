@@ -63,6 +63,9 @@ export const api = {
             method: 'POST',
             body: JSON.stringify({ decision, resolved_by: resolvedBy }),
         }),
+
+    /** GET /health — liveness probe + Supabase mirror status. */
+    getHealth: () => request('/health'),
 };
 
 export { API_BASE };

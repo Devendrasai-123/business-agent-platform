@@ -7,6 +7,7 @@ import { api } from '../lib/api';
 import { formatDateTime, timeAgo } from '../lib/format';
 import { workflowLabel } from '../lib/ui';
 import { getAgentStep } from '../lib/agents';
+import AgentBadge from './AgentBadge';
 import AgentIcon from './AgentIcon';
 import CommandCenter from './CommandCenter';
 import JsonBlock from './JsonBlock';
@@ -208,7 +209,13 @@ export default function AgentStatusPanel({ workflowId }) {
                             </div>
                             <div className="flex justify-between gap-2">
                                 <dt className="text-muted">Current agent</dt>
-                                <dd className="capitalize text-body">{status.current_agent || '—'}</dd>
+                                <dd>
+                                    {status.current_agent ? (
+                                        <AgentBadge agentId={status.current_agent} status={status.status} currentAgent={status.current_agent} label={getAgentStep(status.current_agent)?.label} />
+                                    ) : (
+                                        <span className="text-body">—</span>
+                                    )}
+                                </dd>
                             </div>
                             <div className="flex justify-between gap-2">
                                 <dt className="text-muted">Resume step</dt>

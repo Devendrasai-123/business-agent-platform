@@ -7,10 +7,14 @@ import { api } from '../lib/api';
 import { INTEGRATIONS, buildActivityFeed, tokenEstimate } from '../lib/mock';
 import { duration, timeAgo } from '../lib/format';
 import { workflowLabel } from '../lib/ui';
+import { agentPipelineStates } from '../lib/agents';
 import AgentIcon from './AgentIcon';
+import AgentBadge from './AgentBadge';
 import ActivityFeed from './ActivityFeed';
 import CommandCenter from './CommandCenter';
 import EmptyState from './EmptyState';
+import PipelineFlow from './PipelineFlow';
+import QuickActions from './QuickActions';
 import Skeleton from './Skeleton';
 import StatTile from './StatTile';
 import TokenChart from './TokenChart';
@@ -52,6 +56,15 @@ export default function Dashboard() {
         return { runs, completedToday, avgSecs, active, connected, tokens: tokenEstimate(runs.length) };
     }, [records]);
 
+    // Live pipeline: the newest in-flight run drives node states; idle when quiet.
+    const pipeline = useMemo(() => {
+        const latest = stats.active.sort((a, b) => (b.created_at || '').localeCompare(a.created_at || ''))[0];
+        return agentPipelineStates(latest ? latest.status : null, latest ? latest.current_agent : null).map((step) => ({
+            ...step,
+            state: step.state === 'upcoming' ? 'idle' : step.state,
+        }));
+    }, [stats.active]);
+
     if (!records && !error) {
         return (
             <div className="space-y-6">
@@ -91,6 +104,24 @@ export default function Dashboard() {
                 <StatTile label="Integrations" value={`${stats.connected}/${INTEGRATIONS.length}`} icon={Plug} sub="connected" />
             </div>
 
+            {/* Visual workflow pipeline */}
+            <section className="card p-5">
+                <header className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 className="text-sm font-semibold text-ink">Workflow pipeline</h2>
+                        <p className="mt-0.5 text-[11px] text-faint">
+                            {stats.active.length > 0 ? 'The active run is moving through this chain' : 'All agents idle — ready to run a workflow'}
+                        </p>
+                    </div>
+                    {stats.active.length > 0 && (
+                        <Link href={`/status/${stats.active[0].id}`} className="flex items-center gap-1 text-xs font-medium text-accent-dark hover:text-accent">
+                            Open live run <ArrowRight className="h-3 w-3" />
+                        </Link>
+                    )}
+                </header>
+                <PipelineFlow steps={pipeline} />
+            </section>
+
             {/* Active runs + pending approvals */}
             <div className="grid gap-6 lg:grid-cols-5">
                 <section className="card lg:col-span-3">
@@ -104,12 +135,8 @@ export default function Dashboard() {
                         <EmptyState
                             icon={Activity}
                             title="No active runs"
-                            description="Trigger a workflow to watch the agents work in real time."
-                            action={
-                                <Link href="/trigger" className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-accent-dark hover:text-accent">
-                                    Start one now <ArrowRight className="h-3.5 w-3.5" />
-                                </Link>
-                            }
+                            description="Trigger a workflow to watch the agents work in real time — or fire a one-click demo below."
+                            action={<QuickActions />}
                         />
                     ) : (
                         <ul className="divide-y divide-line">
@@ -128,11 +155,16 @@ export default function Dashboard() {
                                             </span>
                                             <span className="min-w-0 flex-1">
                                                 <span className="block truncate text-sm font-medium text-ink">{workflowLabel(run.workflow_type)}</span>
-                                                <span className="block font-mono text-[11px] text-faint">{run.id}</span>
+                                                <span className="mt-0.5 block font-mono text-[11px] text-faint">{run.id}</span>
+                                                {run.current_agent && (
+                                                    <span className="mt-1.5 block">
+                                                        <AgentBadge agentId={run.current_agent} status={run.status} currentAgent={run.current_agent} />
+                                                    </span>
+                                                )}
                                             </span>
                                             <span className="text-right">
                                                 <span className={`block text-xs font-medium ${waiting ? 'text-warning-dark' : 'text-accent-dark'}`}>
-                                                    {waiting ? 'Awaiting approval' : run.current_agent ? `Running · ${run.current_agent}` : 'Starting…'}
+                                                    {waiting ? 'Awaiting approval' : run.current_agent ? 'Running' : 'Starting…'}
                                                 </span>
                                                 <span className="block font-mono text-[11px] text-faint">{duration(run.created_at)} elapsed</span>
                                             </span>

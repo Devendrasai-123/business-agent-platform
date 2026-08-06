@@ -42,7 +42,37 @@ def load_env() -> None:
                         os.environ.setdefault(key, value)
         except OSError:
             continue
+    _bootstrap_credentials()
     _LOADED = True
+
+
+def _bootstrap_credentials() -> None:
+    """Materialize inline Google service-account JSON for serverless deploys.
+
+    Render/Vercel cannot ship a credentials file, so the service-account JSON
+    is provided as the ``GOOGLE_CREDENTIALS_JSON`` env var. If it is set and no
+    path-based variable already points at an existing file, write it to a
+    temporary file and expose it via ``GOOGLE_SHEETS_CREDENTIALS_PATH`` (the
+    primary key used by both the Sheets and Docs integrations).
+    """
+    inline = os.environ.get("GOOGLE_CREDENTIALS_JSON")
+    if not inline:
+        return
+    for key in ("GOOGLE_SHEETS_CREDENTIALS_PATH", "GOOGLE_APPLICATION_CREDENTIALS"):
+        value = os.environ.get(key)
+        if value and os.path.exists(value.strip().strip('"').strip("'")):
+            return
+    try:
+        import json
+        import tempfile
+
+        json.loads(inline)
+    except (ValueError, TypeError):
+        return
+    fd, path = tempfile.mkstemp(suffix=".json", prefix="gcp_creds_")
+    with os.fdopen(fd, "w", encoding="utf-8") as fh:
+        fh.write(inline)
+    os.environ["GOOGLE_SHEETS_CREDENTIALS_PATH"] = path
 
 
 def getenv(key: str, default: str | None = None) -> str | None:

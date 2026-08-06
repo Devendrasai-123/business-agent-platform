@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ExternalLink, Send } from 'lucide-react';
+import { ArrowRight, CircleAlert, ExternalLink, Send } from 'lucide-react';
 import { CONVERSATIONS, getConversation } from '../../lib/mock';
 import { formatDateTime } from '../../lib/format';
 import AgentIcon from '../../components/AgentIcon';
@@ -87,7 +87,7 @@ export default function ConversationsPage() {
                             if (msg.from === 'system') {
                                 return (
                                     <div key={msg.id} className="flex items-center justify-center gap-1.5 text-[11px] text-faint">
-                                        <span className="text-warning-dark">●</span> {msg.text}
+                                        <CircleAlert className="h-3 w-3 text-warning" /> {msg.text}
                                     </div>
                                 );
                             }

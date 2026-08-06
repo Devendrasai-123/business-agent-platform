@@ -1,0 +1,59 @@
+# Render blueprint for the Business Workflow OS backend.
+# Import this file in the Render dashboard (New > Blueprint), then set the
+# `sync: false` secret values in the service environment.
+services:
+  - type: web
+    name: business-workflow-os-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: FASTAPI_ENV
+        value: production
+      # Frontend origin(s) allowed by CORS. Add your Vercel app URL here,
+      # e.g. "http://localhost:3000,http://127.0.0.1:3000,https://my-app.vercel.app"
+      - key: ALLOWED_ORIGINS
+        sync: false
+      # LLM provider credentials
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: NVIDIA_API_KEY
+        sync: false
+      - key: OLLAMA_HOST
+        sync: false
+      # Supabase mirror (optional but recommended)
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_KEY
+        sync: false
+      # Google integrations: inline service-account JSON (used by Sheets/Docs).
+      # GOOGLE_CREDENTIALS_JSON is materialized to a temp file at startup.
+      - key: GOOGLE_CREDENTIALS_JSON
+        sync: false
+      - key: GOOGLE_SHEET_ID
+        sync: false
+      - key: GOOGLE_DOC_ID
+        sync: false
+      # Twilio WhatsApp + SMTP email
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_WHATSAPP_NUMBER
+        sync: false
+      - key: SMTP_SERVER
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SENDER_EMAIL
+        sync: false
+      - key: SENDER_PASSWORD
+        sync: false
+      # NOTE: do NOT set AI_PROVIDER here. It stays unset in production so the
+      # real LLM providers are used; AI_PROVIDER=mock only lives in the local
+      # backend/.env which is gitignored and never deployed.

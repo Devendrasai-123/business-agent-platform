@@ -16,6 +16,7 @@ from __future__ import annotations
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
+from ..integrations._env import getenv
 from ..persistence import store
 from .background_runner import current_provider, resume_workflow, trigger_workflow
 from .models import (
@@ -29,9 +30,19 @@ from .models import (
 
 app = FastAPI(title="Business Workflow OS", version="0.1.0")
 
+# Browser requests are made with credentials (fetch default), so origins must be
+# explicit (never "*"). Set ALLOWED_ORIGINS to a comma-separated list of the
+# frontend origins: http://localhost:3000,http://127.0.0.1:3000,https://<app>.vercel.app
+_default_origins = "http://localhost:3000,http://127.0.0.1:3000"
+_ALLOWED_ORIGINS = [
+    origin.strip()
+    for origin in (getenv("ALLOWED_ORIGINS", _default_origins) or _default_origins).split(",")
+    if origin.strip()
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=_ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

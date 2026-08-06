@@ -13,6 +13,20 @@ export const STATUS_BADGE = {
     rejected: 'bg-danger-soft text-danger-dark',
 };
 
+// workflow.status / approval.status -> glowing status dot color.
+export const STATUS_DOT = {
+    running: 'bg-accent',
+    pending_approval: 'bg-warning',
+    completed: 'bg-success',
+    failed: 'bg-danger',
+    pending: 'bg-warning',
+    approved: 'bg-success',
+    rejected: 'bg-danger',
+};
+
+// Statuses that should keep their dot pulsing (things still in motion).
+export const STATUS_PULSE = new Set(['running', 'pending_approval', 'pending']);
+
 export function statusLabel(status) {
     switch (status) {
         case 'pending_approval':

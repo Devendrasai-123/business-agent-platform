@@ -1,9 +1,0 @@
-fastapi
-uvicorn
-pydantic
-<<<<<<< HEAD
-=======
-python-dotenv
->>>>>>> 1f518ee0ef618d16df1c62f64d8ea4283a0b2fa1
-crewai
-litellm

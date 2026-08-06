@@ -2,11 +2,13 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Loader2 } from 'lucide-react';
+import { ArrowRight, Loader2, History as HistoryIcon } from 'lucide-react';
 import { api } from '../../lib/api';
 import { getWorkflowDef } from '../../lib/workflows';
 import { formatDateTime, timeAgo } from '../../lib/format';
 import { statusLabel } from '../../lib/ui';
+import EmptyState from '../../components/EmptyState';
+import QuickActions from '../../components/QuickActions';
 import StatusBadge from '../../components/StatusBadge';
 
 const FILTERS = [
@@ -59,9 +61,7 @@ export default function HistoryPage() {
                         type="button"
                         onClick={() => setFilter(f.key)}
                         className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition ${
-                            filter === f.key
-                                ? 'bg-gradient-to-b from-[#3b82f6] to-[#2563eb] text-white shadow-[0_0_14px_rgba(59,130,246,0.35)]'
-                                : 'border border-line bg-surface text-muted hover:border-line-strong hover:text-ink'
+                            filter === f.key ? 'btn-primary' : 'border border-line bg-surface text-muted hover:border-line-strong hover:text-ink'
                         }`}
                     >
                         {f.label}
@@ -77,8 +77,17 @@ export default function HistoryPage() {
                     <Loader2 className="h-4 w-4 animate-spin text-accent" /> Loading…
                 </div>
             ) : filtered.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-line-strong py-16 text-center text-sm text-faint">
-                    No runs match this filter.
+                <div className="card">
+                    <EmptyState
+                        icon={HistoryIcon}
+                        title={filter === 'all' ? 'No workflow runs yet' : 'No runs match this filter'}
+                        description={
+                            filter === 'all'
+                                ? 'Every run the platform executes will land here. Fire a one-click demo to populate the history.'
+                                : 'Try a different filter — or run a demo workflow to see results.'
+                        }
+                        action={<QuickActions />}
+                    />
                 </div>
             ) : (
                 <div className="card overflow-hidden">

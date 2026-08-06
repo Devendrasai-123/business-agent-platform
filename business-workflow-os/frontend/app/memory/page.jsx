@@ -63,7 +63,7 @@ export default function MemoryPage() {
                         value={query}
                         onChange={(e) => setQuery(e.target.value)}
                         placeholder="Search memory…"
-                        className="w-64 rounded-lg border border-line bg-surface-alt py-2.5 pl-9 pr-3 text-sm text-ink outline-none placeholder:text-faint focus:border-accent focus:ring-2 focus:ring-accent/25"
+                        className="input w-64 pl-9"
                     />
                 </div>
             </div>
