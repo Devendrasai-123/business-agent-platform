@@ -30,6 +30,11 @@ from .models import (
 
 app = FastAPI(title="Business Workflow OS", version="0.1.0")
 
+
+@app.get("/")
+def read_root():
+    return {"status": "ok", "message": "Business Agent Platform API is running"}
+
 # Browser requests are made with credentials (fetch default), so origins must be
 # explicit (never "*"). Set ALLOWED_ORIGINS to a comma-separated list of the
 # frontend origins: http://localhost:3000,http://127.0.0.1:3000,https://<app>.vercel.app
